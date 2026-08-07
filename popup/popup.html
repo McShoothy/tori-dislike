@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tori.fi Hider</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header><h1>Tori.fi Hider</h1></header>
+        <section class="settings">
+            <h2>Display Mode</h2>
+            <div class="toggle-group">
+                <label class="toggle-option"><input type="radio" name="displayMode" value="remove" checked><span class="toggle-button">Remove completely</span></label>
+                <label class="toggle-option"><input type="radio" name="displayMode" value="blur"><span class="toggle-button">Blur overlay</span></label>
+            </div>
+        </section>
+        <section class="listings-section">
+            <div class="listings-header">
+                <h2>Hidden Listings</h2>
+                <div class="actions">
+                    <span id="count-badge" class="badge">0</span>
+                    <button id="clear-all-btn" class="clear-btn" title="Unhide all listings">Clear All</button>
+                </div>
+            </div>
+            <div class="search-box"><input type="text" id="search-input" placeholder="Search hidden items..."></div>
+            <div class="listings-list" id="listings-container"></div>
+            <div class="empty-state" id="empty-state">No listings hidden yet.</div>
+        </section>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

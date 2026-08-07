@@ -1,0 +1,32 @@
+body { margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; width: 320px; height: 480px; }
+.container { display: flex; flex-direction: column; height: 100%; }
+header { background: linear-gradient(135deg, #f94f55, #d32f2f); color: #fff; padding: 16px; box-shadow: 0 4px 12px rgba(249,79,85,0.2); }
+h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.5px; }
+section { padding: 16px; }
+h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
+.toggle-group { display: flex; gap: 8px; background: #e2e8f0; padding: 4px; border-radius: 8px; }
+.toggle-option { flex: 1; cursor: pointer; }
+.toggle-option input { display: none; }
+.toggle-button { display: block; text-align: center; padding: 8px 12px; font-size: 13px; font-weight: 500; border-radius: 6px; transition: all 0.2s; color: #64748b; }
+.toggle-option input:checked + .toggle-button { background: #fff; color: #0f172a; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.listings-section { flex: 1; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+.listings-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.clear-btn { background: none; border: none; color: #ef4444; font-size: 11px; font-weight: 600; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+.clear-btn:hover { background: #fee2e2; }
+.search-box { margin-bottom: 12px; }
+.search-box input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px; box-sizing: border-box; outline: none; }
+.search-box input:focus { border-color: #f94f55; }
+.badge { background: #e2e8f0; color: #475569; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.listings-list { flex: 1; overflow-y: auto; padding-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.listings-list::-webkit-scrollbar { width: 6px; }
+.listings-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.listing-item { background: #fff; padding: 12px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; }
+.listing-item:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.listing-info { flex: 1; min-width: 0; margin-right: 12px; }
+.listing-title { font-size: 14px; font-weight: 500; color: #1e293b; margin: 0 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.listing-id { font-size: 11px; color: #94a3b8; margin: 0; }
+.unhide-btn { background: #f1f5f9; border: none; color: #64748b; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.unhide-btn:hover { background: #fee2e2; color: #ef4444; }
+.empty-state { display: none; text-align: center; padding: 32px 16px; color: #94a3b8; font-size: 14px; }
+.empty-state.visible { display: block; }
