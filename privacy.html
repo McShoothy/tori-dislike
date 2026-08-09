@@ -26,20 +26,26 @@
 <body>
     <div class="box">
         <h1>Privacy Policy for Tori.fi Listing Hider</h1>
-        <p class="date"><strong>Effective Date:</strong> August 7, 2026</p>
+        <p class="date"><strong>Effective Date:</strong> August 9, 2026</p>
         
         <h2>Overview</h2>
         <p><strong>Tori.fi Listing Hider</strong> is committed to protecting your privacy. This policy explains how data is handled when using our extension.</p>
         
-        <h2>Data Collection & Privacy</h2>
+        <h2>Local Storage Only</h2>
+        <p>When you choose to hide a listing, the Extension stores the listing's numeric ID, listing title, and the timestamp it was hidden. The Extension also stores your selected display preference (remove or blur).</p>
+        <p>This information is stored strictly on your device using the browser's native extension storage API (<code>chrome.storage.local</code>) and is used solely to remember which listings you have chosen to hide.</p>
+
+        <h2>No External Network Requests</h2>
         <ul>
-            <li><strong>No Data Collection:</strong> We do not collect, track, or store any personal data, IP addresses, or browsing history.</li>
-            <li><strong>No External Servers:</strong> The extension operates completely offline. No data is sent to external servers or third parties.</li>
-            <li><strong>Local Storage Only:</strong> All hidden listing IDs and user preferences are stored exclusively on your device via Chrome's native <code>chrome.storage.local</code> API.</li>
+            <li><strong>No External Transmission:</strong> The Extension does not make external network requests or transmit stored extension data to external servers.</li>
+            <li><strong>No Data Collection:</strong> We do not collect, track, or share personally identifiable information, IP addresses, or browsing history across other domains.</li>
         </ul>
         
         <h2>Permissions</h2>
-        <p>Access to <code>*://*.tori.fi/*</code> is used strictly to display hide buttons and filter listings on Tori.fi web pages.</p>
+        <p>Access to <code>https://tori.fi/*</code> and <code>https://*.tori.fi/*</code> is used strictly to display hide buttons and filter listings on Tori.fi web pages.</p>
+
+        <h2>Disclaimer</h2>
+        <p>Tori.fi Listing Hider is an independent browser extension and is not affiliated with, endorsed by, or produced by Tori.fi.</p>
 
         <h2>Contact</h2>
         <p>If you have any questions or concerns regarding this Privacy Policy, please contact us at: <a href="mailto:sam@a-z.fi">sam@a-z.fi</a></p>

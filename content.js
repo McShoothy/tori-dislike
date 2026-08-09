@@ -21,7 +21,7 @@
     function isToriHost(hostname) {
         if (!hostname) return false;
         const host = hostname.toLowerCase();
-        return host === 'tori.fi' || host.endsWith('.tori.fi') || host === 'tori.net' || host.endsWith('.tori.net');
+        return host === 'tori.fi' || host.endsWith('.tori.fi');
     }
 
     function getListingId(input) {

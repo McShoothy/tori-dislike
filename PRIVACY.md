@@ -1,26 +1,27 @@
 # Privacy Policy for Tori.fi Listing Hider
 
-**Effective Date**: August 7, 2026
+**Effective Date**: August 9, 2026
 
 ## Overview
-**Tori.fi Listing Hider** ("the Extension") is committed to protecting your privacy. This Privacy Policy explains how data is handled when you use our Google Chrome extension.
+**Tori.fi Listing Hider** ("the Extension") is committed to protecting your privacy. This Privacy Policy explains how data is handled when you use our browser extension.
 
-## Data Collection and Usage
-- **No Personal Data Collected**: The Extension does **not** collect, store, or transmit any personally identifiable information (PII), such as names, email addresses, IP addresses, browsing history, or payment details.
-- **No External Data Transmission**: The Extension does **not** communicate with any external servers, APIs, or third-party analytics services.
-- **Local Storage Only**: All settings (such as your chosen hide mode: removal vs blur) and the list of hidden listing IDs are saved **strictly locally** on your device using Chrome's native `chrome.storage.local` API.
+## Local Storage Only
+When you choose to hide a listing, the Extension stores the listing's numeric ID, listing title, and the timestamp it was hidden. The Extension also stores your selected display preference (remove or blur). 
 
-## Data Sharing & Third Parties
-- We do **not** sell, trade, rent, or transfer any user data to third parties.
+This information is stored strictly on your device using Chrome's native `chrome.storage.local` API and is used solely to remember which listings you have chosen to hide.
+
+## No External Data Transmission
+- The Extension does **not** make external network requests or transmit stored extension data to external servers.
+- The Extension does **not** collect, track, or share personally identifiable information (PII), browsing history across other domains, IP addresses, or payment details.
 - We do **not** use tracking cookies, advertising trackers, or analytical beacons.
 
 ## Host Permissions
-The Extension requests permission to access `*://*.tori.fi/*` solely to:
+The Extension requests permission to access `https://tori.fi/*` and `https://*.tori.fi/*` solely to:
 1. Inject the "Piilota" button onto listing cards and product pages.
 2. Hide or blur listings matching your local hidden listings database.
 
-## Changes to This Policy
-We may update our Privacy Policy from time to time. Any updates will be reflected in this document with a revised effective date.
+## Disclaimer
+Tori.fi Listing Hider is an independent browser extension and is not affiliated with, endorsed by, or produced by Tori.fi.
 
 ## Contact Information
 If you have any questions or feedback regarding this Privacy Policy, please contact us at:
