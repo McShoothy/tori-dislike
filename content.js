@@ -206,7 +206,20 @@
         }
     }
 
+    let lastUrl = location.href;
+
     function processAll() {
+        if (location.href !== lastUrl) {
+            isNavigatingAway = false;
+            lastUrl = location.href;
+        }
+
+        const podium = document.querySelector('podium-layout');
+        if (podium && podium.shadowRoot && !podium._toriHiderObserved) {
+            observer.observe(podium.shadowRoot, { childList: true, subtree: true });
+            podium._toriHiderObserved = true;
+        }
+
         processListings();
         processProductPage();
     }
@@ -224,6 +237,7 @@
         const podium = document.querySelector('podium-layout');
         if (podium && podium.shadowRoot) {
             observer.observe(podium.shadowRoot, { childList: true, subtree: true });
+            podium._toriHiderObserved = true;
         }
     };
     if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
