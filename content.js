@@ -2,8 +2,7 @@
     'use strict';
 
     let hiddenListings = {}, displayMode = 'remove', isNavigatingAway = false;
-    const URL_REGEX = /(?:recommerce\/forsale\/item\/|ilmoitus\/|(?:tori\.fi\/|\/))([0-9]{7,15})(?:[\?\#\/]|$)/;
-    const IGNORE_PATHS = ['/map?', '/report/', '/auth/', '/create-item/'];
+    const IGNORE_PATHS = ['/map', '/report/', '/auth/', '/create-item/'];
 
     chrome.storage.local.get(['hiddenListings', 'displayMode'], (res) => {
         hiddenListings = res.hiddenListings || {};
@@ -19,10 +18,23 @@
         }
     });
 
-    function getListingId(url) {
-        if (!url || IGNORE_PATHS.some(path => url.includes(path))) return null;
-        const m = url.match(URL_REGEX);
-        return m ? m[1] : null;
+    function isToriHost(hostname) {
+        if (!hostname) return false;
+        const host = hostname.toLowerCase();
+        return host === 'tori.fi' || host.endsWith('.tori.fi') || host === 'tori.net' || host.endsWith('.tori.net');
+    }
+
+    function getListingId(input) {
+        if (!input) return null;
+        try {
+            const url = new URL(input, window.location.href);
+            if (!isToriHost(url.hostname)) return null;
+            if (IGNORE_PATHS.some(path => url.pathname.startsWith(path))) return null;
+            const match = url.pathname.match(/(?:\/recommerce\/forsale\/item\/|\/ilmoitus\/|\/)([0-9]{7,15})(?:\/|$)/);
+            return match ? match[1] : null;
+        } catch {
+            return null;
+        }
     }
 
     function hideListing(id, title) {
@@ -32,12 +44,17 @@
     }
 
     function navigateAway() {
-        const ref = document.referrer, cur = window.location.href;
-        if (ref && (ref.includes('tori.fi') || ref.includes('tori.net')) && ref !== cur) {
-            history.back();
-        } else {
-            location.replace('https://www.tori.fi/');
-        }
+        const cur = window.location.href;
+        try {
+            if (document.referrer) {
+                const ref = new URL(document.referrer);
+                if (isToriHost(ref.hostname) && ref.href !== cur) {
+                    history.back();
+                    return;
+                }
+            }
+        } catch {}
+        location.replace('https://www.tori.fi/');
     }
 
     function getRoots() {
