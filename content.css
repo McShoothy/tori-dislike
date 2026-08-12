@@ -21,11 +21,21 @@
     pointer-events: none;
 }
 article:hover .tori-hider-button,
+article:focus-within .tori-hider-button,
 .sf-ad-card:hover .tori-hider-button,
+.sf-ad-card:focus-within .tori-hider-button,
 [data-testid="ad-card"]:hover .tori-hider-button,
+[data-testid="ad-card"]:focus-within .tori-hider-button,
 .ad-card-surface:hover .tori-hider-button,
+.ad-card-surface:focus-within .tori-hider-button,
 li:hover > .tori-hider-button,
+li:focus-within > .tori-hider-button,
 *:hover > .tori-hider-button {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1.02);
+}
+*:focus-within > .tori-hider-button {
     opacity: 1;
     pointer-events: auto;
     transform: scale(1.02);
@@ -35,6 +45,13 @@ li:hover > .tori-hider-button,
     color: #d32f2f;
     border-color: #d32f2f;
     transform: scale(1.05);
+}
+.tori-hider-button:focus-visible,
+.tori-hider-detail-button:focus-visible,
+.unhide-btn:focus-visible,
+.clear-btn:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
 }
 .tori-hider-removed { display: none !important; }
 .tori-hider-blurred { filter: blur(8px) grayscale(100%); pointer-events: none; opacity: 0.6; }
@@ -62,10 +79,28 @@ li:hover > .tori-hider-button,
     border-color: #e11d48;
     color: #e11d48;
 }
-.tori-hider-detail-button-floating {
+.tori-hider-toast {
     position: fixed;
-    top: 80px;
-    right: 20px;
-    z-index: 9999;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    font: 14px system-ui, sans-serif;
+}
+.tori-hider-toast button {
+    border: 0;
+    border-radius: 5px;
+    padding: 5px 9px;
+    background: #fff;
+    color: #1e293b;
+    cursor: pointer;
+    font-weight: 600;
 }

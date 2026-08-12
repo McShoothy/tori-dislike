@@ -1,34 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tori.fi Hider</title>
+    <title>Tori-piilottaja</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
     <div class="container">
-        <header><h1>Tori.fi Hider</h1></header>
+        <header><h1>Tori-piilottaja</h1></header>
         <section class="settings">
-            <h2>Display Mode</h2>
+            <h2>Näyttötila</h2>
             <div class="toggle-group">
-                <label class="toggle-option"><input type="radio" name="displayMode" value="remove" checked><span class="toggle-button">Remove completely</span></label>
-                <label class="toggle-option"><input type="radio" name="displayMode" value="blur"><span class="toggle-button">Blur overlay</span></label>
+                <label class="toggle-option"><input type="radio" name="displayMode" value="remove" checked><span class="toggle-button">Poista kokonaan</span></label>
+                <label class="toggle-option"><input type="radio" name="displayMode" value="blur"><span class="toggle-button">Sumenna</span></label>
             </div>
         </section>
         <section class="listings-section">
             <div class="listings-header">
-                <h2>Hidden Listings</h2>
+                <h2>Piilotetut ilmoitukset</h2>
                 <div class="actions">
                     <span id="count-badge" class="badge">0</span>
-                    <button id="clear-all-btn" class="clear-btn" title="Unhide all listings">Clear All</button>
+                    <button id="clear-all-btn" class="clear-btn" title="Palauta kaikki ilmoitukset">Tyhjennä kaikki</button>
                 </div>
             </div>
-            <div class="search-box"><input type="text" id="search-input" placeholder="Search hidden items..."></div>
+            <div class="search-box"><input type="search" id="search-input" placeholder="Hae piilotetuista..." aria-label="Hae piilotetuista ilmoituksista"></div>
             <div class="listings-list" id="listings-container"></div>
-            <div class="empty-state" id="empty-state">No listings hidden yet.</div>
+            <div class="empty-state" id="empty-state">Ei piilotettuja ilmoituksia.</div>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
         </section>
     </div>
+    <script src="../shared.js"></script>
     <script src="popup.js"></script>
 </body>
 </html>
