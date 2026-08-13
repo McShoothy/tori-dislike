@@ -4,6 +4,7 @@
   "description": "Development checks for Tori-piilottaja",
   "scripts": {
     "build": "sh scripts/package.sh",
+    "build:safari": "sh scripts/build-safari-project.sh",
     "check": "npm test && node scripts/validate.mjs && node --check background.js && node --check content.js && node --check shared.js && node --check popup/popup.js",
     "release:check": "npm run check && npm run build",
     "test": "node --test"

@@ -1,0 +1,106 @@
+.tori-hider-button {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #d1d5db;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #dc2626;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: opacity 0.2s, transform 0.2s;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+}
+article:hover .tori-hider-button,
+article:focus-within .tori-hider-button,
+.sf-ad-card:hover .tori-hider-button,
+.sf-ad-card:focus-within .tori-hider-button,
+[data-testid="ad-card"]:hover .tori-hider-button,
+[data-testid="ad-card"]:focus-within .tori-hider-button,
+.ad-card-surface:hover .tori-hider-button,
+.ad-card-surface:focus-within .tori-hider-button,
+li:hover > .tori-hider-button,
+li:focus-within > .tori-hider-button,
+*:hover > .tori-hider-button {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1.02);
+}
+*:focus-within > .tori-hider-button {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1.02);
+}
+.tori-hider-button:hover {
+    background: #fff;
+    color: #d32f2f;
+    border-color: #d32f2f;
+    transform: scale(1.05);
+}
+.tori-hider-button:focus-visible,
+.tori-hider-detail-button:focus-visible,
+.unhide-btn:focus-visible,
+.clear-btn:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+.tori-hider-removed { display: none !important; }
+.tori-hider-blurred { filter: blur(8px) grayscale(100%); pointer-events: none; opacity: 0.6; }
+.tori-hider-blurred .tori-hider-button { display: none !important; }
+.tori-hider-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px 14px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 2px solid var(--w-s-color-border, #d1d5db);
+    background: var(--w-s-color-background, #fff);
+    color: var(--w-s-color-text-link, #0f172a);
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    box-sizing: border-box;
+}
+.tori-hider-detail-button:hover {
+    background: var(--w-s-color-background-hover, #f8fafc);
+    border-color: #e11d48;
+    color: #e11d48;
+}
+.tori-hider-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    font: 14px system-ui, sans-serif;
+}
+.tori-hider-toast button {
+    border: 0;
+    border-radius: 5px;
+    padding: 5px 9px;
+    background: #fff;
+    color: #1e293b;
+    cursor: pointer;
+    font-weight: 600;
+}
