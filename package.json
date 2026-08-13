@@ -4,8 +4,11 @@
   "description": "Development checks for Tori-piilottaja",
   "scripts": {
     "build": "sh scripts/package.sh",
-    "check": "npm test && node scripts/validate.mjs && node --check background.js && node --check content.js && node --check shared.js && node --check popup/popup.js",
+    "build:firefox": "sh scripts/package-firefox.sh",
+    "check": "npm test && node scripts/validate.mjs && node scripts/validate-firefox.mjs && node --check background.js && node --check content.js && node --check shared.js && node --check popup/popup.js",
+    "lint:firefox": "sh scripts/lint-firefox.sh",
     "release:check": "npm run check && npm run build",
+    "release:check:firefox": "npm run check && npm run build:firefox && npm run lint:firefox",
     "test": "node --test"
   }
 }

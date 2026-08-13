@@ -26,6 +26,7 @@ This is a Chrome Manifest V3 extension. No build step is required. Run the check
 npm test
 npm run check
 npm run build
+npm run build:firefox
 ```
 
 The automated tests cover URL recognition and storage record validation. The extension is intentionally limited to HTTPS Tori.fi listing URLs and currently has a Finnish interface.
@@ -39,6 +40,8 @@ The extension uses `storage` to save hidden listing IDs, titles, URLs, timestamp
 See the public [privacy policy](PRIVACY.md). The Chrome Web Store URL is recorded in [STORE_LISTING.md](STORE_LISTING.md).
 
 Release metadata and dashboard declarations are documented in [STORE_LISTING.md](STORE_LISTING.md). `npm run build` creates the exact Chrome Web Store ZIP in `dist/`.
+
+Firefox release notes and AMO listing copy live in [FIREFOX_LISTING.md](FIREFOX_LISTING.md). `npm run release:check:firefox` validates the Firefox manifest assumptions, builds a Firefox-specific upload ZIP, and runs Mozilla's `web-ext` linter against that staged package.
 
 ## License
 
